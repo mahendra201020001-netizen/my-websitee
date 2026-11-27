@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalMart | Local finds, limitless choice</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authGate" class="auth-gate" role="main">
+  <div class="auth-shell">
+    <a class="logo auth-logo" href="#"><span class="logo-mark">L</span> Local<span>Mart</span></a>
+    <p class="eyebrow">YOUR CITY. YOUR MARKET.</p>
+    <h1 id="authTitle">Welcome to LocalMart</h1>
+    <p id="authSubtitle" class="muted auth-subtitle">Choose how you want to enter the marketplace.</p>
+    <div id="roleChoices" class="role-choices">
+      <button class="role-card" type="button" data-role="user"><span class="role-icon">🛍️</span><strong>Login as User</strong><small>Explore products and shop locally</small><span class="role-arrow">→</span></button>
+      <button class="role-card" type="button" data-role="seller"><span class="role-icon">🏪</span><strong>Login as Seller</strong><small>Manage your products and listings</small><span class="role-arrow">→</span></button>
+      <button class="role-card" type="button" data-role="admin"><span class="role-icon">🛡️</span><strong>Login as Admin</strong><small>View marketplace administration</small><span class="role-arrow">→</span></button>
+    </div>
+    <form id="roleLoginForm" class="role-login-form" hidden>
+      <label id="roleNameLabel" for="roleName">Name</label><input id="roleName" autocomplete="username" maxlength="80" placeholder="Enter username" required>
+      <label for="rolePassword">Password</label><input id="rolePassword" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      <p id="roleLoginError" class="auth-error" role="alert" hidden></p>
+      <button class="primary full" type="submit">Login <span>→</span></button>
+      <button id="backToRoles" class="text-btn centered" type="button">← Back to role selection</button>
+      <p class="demo-credentials">Demo access: Seller <b>seller</b> / <b>seller@123</b> · Admin <b>admin</b> / <b>admin@111</b></p>
+    </form>
+    <form id="userDetailsForm" class="role-login-form" hidden>
+      <label for="userFullName">Your name</label><input id="userFullName" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
+      <label for="userPhone">Phone number</label><input id="userPhone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{7,20}" maxlength="20" placeholder="Enter phone number" required>
+      <label for="userAddress">Delivery address</label><textarea id="userAddress" autocomplete="street-address" rows="3" maxlength="300" placeholder="House / street, area, city, PIN code" required></textarea>
+      <p id="userDetailsError" class="auth-error" role="alert" hidden></p>
+      <button class="primary full" type="submit">Enter marketplace <span>→</span></button>
+      <button id="backUserRoles" class="text-btn centered" type="button">← Back to role selection</button>
+    </form>
+    <p class="auth-disclaimer">Seller/admin sign-in is checked by the LocalMart backend. This project is still a demo; do not use it for real payments or public production without hardening.</p>
+  </div>
+</div>
+<header class="topbar">
+  <a class="logo" href="#top"><span class="logo-mark">L</span> Local<span>Mart</span></a>
+  <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products and categories..."></label>
+  <div class="top-actions"><span id="sessionInfo" class="session-info" hidden></span><button class="plain-btn" id="logoutButton" hidden>Log out</button><button class="plain-btn" id="sellerTopButton">Sell on LocalMart</button><button class="plain-btn" id="userOrdersButton" hidden>My orders</button><button class="plain-btn" id="userWalletButton" hidden>My wallet</button><button class="cart-open" id="openCartButton">Bag <b id="cartCount">0</b></button></div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div><p class="eyebrow">✦ YOUR CITY. YOUR MARKET.</p><h1>Discover local.<br><span>Shop limitless.</span></h1><p class="hero-copy">Find everyday essentials, local favourites and unexpected gems — all in one place.</p><div class="hero-actions"><a class="primary" href="#marketplace">Explore marketplace <span>↘</span></a><button class="text-btn" id="heroSellerButton">Start selling →</button></div><div class="stats"><div><b>42+</b><small>Products to explore</small></div><div><b>12</b><small>Categories</small></div><div><b>Local</b><small>Made for everyone</small></div></div></div>
+    <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="art-main"><span>🛍️</span><b>Local finds</b><small>One happy place</small></div><div class="float-card float-top">🎧 &nbsp; Tech</div><div class="float-card float-bottom">🍓 &nbsp; Fresh picks</div><i class="spark">✦</i></div>
+  </section>
+  <section class="section" id="categories"><div class="section-head"><div><p class="eyebrow">BROWSE YOUR WAY</p><h2>Explore categories</h2></div><button class="muted-btn" id="allCategoriesButton">View all ↗</button></div><div id="categoryGrid" class="category-grid"></div></section>
+  <section class="section" id="marketplace"><div class="section-head"><div><p class="eyebrow">THE LOCALMART COLLECTION</p><h2>Find your next favourite</h2><p class="muted">Good finds, fair prices, all in one place.</p></div><span id="resultCount" class="muted"></span></div><div class="advanced-filters" aria-label="Advanced product filters">
+      <div class="price-filter"><label for="minPrice">Min price (₹)</label><input id="minPrice" type="number" min="0" step="1" placeholder="0" inputmode="numeric"></div>
+      <div class="price-filter"><label for="maxPrice">Max price (₹)</label><input id="maxPrice" type="number" min="0" step="1" placeholder="Any" inputmode="numeric"></div>
+      <div class="price-filter"><label for="filterSeller">Seller</label><select id="filterSeller"><option value="all">All sellers</option><option value="LocalMart">LocalMart</option></select></div><div class="price-filter"><label for="filterRating">Minimum rating</label><select id="filterRating"><option value="0">Any rating</option><option value="3">3★ and up</option><option value="4">4★ and up</option><option value="5">5★ only</option></select></div><div class="price-filter"><label for="filterDelivery">Delivery</label><select id="filterDelivery"><option value="all">All options</option><option value="standard">Standard</option><option value="same-day">Same-day</option><option value="pickup">Local pickup</option></select></div><label class="stock-filter"><input id="inStockOnly" type="checkbox"> In stock only</label><div class="sort-filter"><label for="sortProducts">Sort by</label><select id="sortProducts"><option value="featured">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name-asc">Name: A–Z</option><option value="name-desc">Name: Z–A</option></select></div>
+      <button type="button" class="secondary filter-reset" id="resetAdvancedFilters">Reset filters</button>
+    </div>
+    <div id="activeFilters" class="filters"></div><div id="productGrid" class="product-grid"></div><button id="loadMoreProducts" class="secondary load-more" type="button" hidden>Load more products ↓</button><div id="emptyState" class="empty" hidden><span>🔎</span><h3>No products found</h3><p>Try another search or category.</p><button class="secondary" id="clearFiltersButton">Clear filters</button></div></section>
+  <section class="seller-banner section"><div class="seller-icon">✳</div><div class="seller-copy"><p class="eyebrow">GROW WITH YOUR COMMUNITY</p><h2>Have something to sell?</h2><p>Bring your products to your neighbourhood's digital marketplace.</p></div><button class="primary" id="sellerBannerButton">Open seller dashboard <span>→</span></button></section>
+</main>
+<footer><a class="logo" href="#top"><span class="logo-mark">L</span> Local<span>Mart</span></a><p>Local discoveries. Everyday convenience.</p><small>© 2026 LocalMart · Demo marketplace</small></footer>
+<div id="cartOverlay" class="overlay" hidden></div>
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping bag <small id="drawerCartCount">(0)</small></h2></div><button id="closeCartButton" class="icon-btn" aria-label="Close bag">✕</button></div><div id="cartItems" class="cart-items"></div><div class="cart-footer"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><p class="muted tiny">Delivery and any applicable charges are calculated at checkout.</p><button id="checkoutButton" class="primary full">Continue to checkout <span>→</span></button><button id="continueShoppingButton" class="text-btn centered">Continue shopping</button></div></aside>
+<div id="sellerOverlay" class="overlay seller-overlay" hidden></div>
+<section id="sellerDashboard" class="seller-dashboard" hidden aria-label="Seller dashboard"><div class="dashboard-head"><div><p class="eyebrow">SELLER STUDIO</p><h2>Your seller dashboard</h2><p class="muted">Manage your listings in one simple place.</p></div><button id="closeSellerDashboard" class="icon-btn" aria-label="Close dashboard">✕</button></div><div class="dashboard-stats"><div class="stat"><small>YOUR LISTINGS</small><b id="sellerProductCount">0</b></div><div class="stat"><small>DEMO ORDERS</small><b id="sellerOrderCount">0</b></div><div class="stat"><small>SELLER STATUS</small><b class="lime">Ready to start</b></div></div><div class="dashboard-columns"><form id="sellerProductForm" class="seller-form"><h3>Add a product</h3><p class="muted tiny">Your listing appears in this browser's marketplace.</p><label for="sellerProductName">Product name</label><input id="sellerProductName" maxlength="90" placeholder="e.g. Handmade tote bag" required><label for="sellerProductCategory">Category</label><select id="sellerProductCategory" required></select><label for="sellerProductPrice">Price (₹)</label><input id="sellerProductPrice" type="number" min="1" max="10000000" step="1" placeholder="e.g. 499" required><label for="sellerProductImage">Image URL <small>(optional)</small></label><input id="sellerProductImage" type="url" placeholder="https://example.com/image.jpg"><button class="primary full" type="submit">Add listing <span>＋</span></button></form><div class="listing-panel"><div class="listing-head"><h3>Your listings</h3><small id="sellerListingLabel">0 products</small></div><div id="sellerProductList" class="seller-list"></div></div></div><div class="seller-extra-grid"><form id="sellerProfileForm" class="seller-form"><h3>Shop profile</h3><label for="shopName">Shop name</label><input id="shopName" maxlength="80" placeholder="Your local shop"><label for="shopPhone">Contact phone</label><input id="shopPhone" type="tel" maxlength="20" placeholder="Shop contact number"><label for="shopAddress">Business address</label><textarea id="shopAddress" rows="2" maxlength="250" placeholder="Shop address"></textarea><button class="secondary full" type="submit">Save shop profile</button></form><div class="listing-panel"><div class="listing-head"><h3>Orders for your shop</h3><small>Update delivery status</small></div><div id="sellerOrdersList" class="seller-list"></div><div class="seller-sales"><span>Demo sales</span><strong id="sellerSalesTotal">₹0</strong></div></div></div><p class="muted tiny dashboard-note">Demo only: listings are saved in this browser, not published to a shared online store.</p></section>
+<div id="adminOverlay" class="overlay admin-overlay" hidden></div>
+<section id="adminDashboard" class="admin-dashboard" hidden aria-label="Admin dashboard">
+  <div class="dashboard-head"><div><p class="eyebrow">LOCALMART CONTROL CENTRE</p><h2>Admin dashboard</h2><p class="muted">Overview of the LocalMart demo marketplace.</p></div><button id="closeAdminDashboard" class="icon-btn" type="button" aria-label="Log out of admin">✕</button></div>
+  <div class="dashboard-stats"><div class="stat"><small>BASE PRODUCTS</small><b id="adminBaseProducts">0</b></div><div class="stat"><small>SELLER LISTINGS</small><b id="adminSellerProducts">0</b></div><div class="stat"><small>DEMO ORDERS</small><b id="adminDemoOrders">0</b></div><div class="stat"><small>ROLE</small><b class="lime">Administrator</b></div></div>
+  <div class="admin-controls"><button type="button" class="secondary" id="adminExportButton">Export report CSV</button><button type="button" class="secondary" id="adminSettingsButton">Marketplace settings</button><button type="button" class="secondary" id="adminComplaintsButton">Customer complaints</button></div><div class="admin-products"><div class="listing-head"><h3>Marketplace product moderation</h3><small>Approve, edit or remove seller listings</small></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Source / status</th><th>Actions</th></tr></thead><tbody id="adminProductRows"></tbody></table></div></div>
+  <div class="admin-products"><div class="listing-head"><h3>Order management</h3><small>Track and update demo orders</small></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminOrderRows"></tbody></table></div></div><div class="admin-products"><div class="listing-head"><h3>Users & sellers</h3><small>Profiles available in this browser demo</small></div><div id="adminPeopleList" class="seller-list"></div></div><div class="admin-products"><div class="listing-head"><h3>Sales summary</h3><small>Based on saved demo orders</small></div><div id="adminSalesSummary" class="muted"></div></div><p class="muted tiny dashboard-note">Demo data is browser-local. Secure shared administration requires a server and database.</p>
+  <button id="adminLogoutButton" class="primary" type="button">Log out <span>↗</span></button>
+</section>
+<div id="walletOverlay" class="overlay wallet-overlay" hidden></div>
+<section id="walletModal" class="wallet-modal" hidden role="dialog" aria-modal="true" aria-labelledby="walletTitle">
+  <div class="wallet-head"><div><p class="eyebrow">SECURE DEMO CHECKOUT</p><h2 id="walletTitle">Choose payment method</h2><p class="muted">This is a demo wallet. No real money or payment details are used.</p></div><button id="closeWalletModal" class="icon-btn" type="button" aria-label="Close checkout">✕</button></div>
+  <div id="walletChoice" class="wallet-choice"><button id="teamWalletButton" class="wallet-method" type="button"><span class="wallet-symbol">◈</span><span><strong>Team Wallet</strong><small>Use your built-in demo balance</small></span><span class="wallet-arrow">→</span></button><button id="cancelWalletChoice" class="text-btn centered" type="button">Back to shopping bag</button></div>
+  <div id="walletDetails" hidden><div class="wallet-balance-card"><span>Available Team Wallet balance</span><strong id="walletBalance">₹5,000</strong></div><div class="wallet-line"><span>Order total</span><strong id="walletOrderTotal">₹0</strong></div><div class="wallet-line"><span>Balance after payment</span><strong id="walletRemaining">₹5,000</strong></div><p id="walletMessage" class="wallet-message" role="status">Review your order before deducting.</p><div class="wallet-topup"><label for="walletTopupAmount">Add demo money (₹)</label><input id="walletTopupAmount" type="number" min="1" max="100000" step="1" placeholder="e.g. 1000"><button id="walletTopupButton" class="secondary" type="button">Add demo balance</button></div><button id="deductButton" class="primary full" type="button">Deduct from Team Wallet <span>→</span></button><button id="backPayment" class="text-btn centered" type="button">← Change payment method</button><div class="wallet-history"><h3>Wallet transactions</h3><div id="walletHistoryList"></div></div></div>
+</section>
+
+<div id="featureOverlay" class="overlay feature-overlay" hidden></div>
+<section id="featureModal" class="feature-modal" hidden role="dialog" aria-modal="true" aria-labelledby="featureModalTitle"><div class="dashboard-head"><div><p class="eyebrow">LOCALMART</p><h2 id="featureModalTitle">Marketplace tools</h2></div><button id="closeFeatureModal" class="icon-btn" type="button" aria-label="Close">✕</button></div><div id="featureModalBody"></div></section>
+<div id="localmartAiWidget" class="lm-ai-widget" aria-live="polite">
+  <button id="lmAiLauncher" class="lm-ai-launcher" type="button" aria-expanded="false" aria-controls="lmAiPanel"><span class="lm-ai-orb">✦</span><span><strong id="lmAiLauncherTitle">LocalMart AI</strong><small id="lmAiLauncherSub">Your feature guide</small></span><span class="lm-ai-launch-arrow">↑</span></button>
+  <section id="lmAiPanel" class="lm-ai-panel" hidden aria-label="Role-specific LocalMart AI assistant">
+    <header class="lm-ai-head"><div class="lm-ai-avatar" id="lmAiAvatar">✦</div><div class="lm-ai-heading"><strong id="lmAiName">LocalMart Guide</strong><small id="lmAiRoleLabel">Customer assistant · Demo guide</small></div><button id="lmAiClose" type="button" class="icon-btn" aria-label="Close AI assistant">✕</button></header>
+    <div class="lm-ai-status"><span></span><span id="lmAiStatusText">Ready to guide you through LocalMart</span></div>
+    <div id="lmAiMessages" class="lm-ai-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div id="lmAiQuickPrompts" class="lm-ai-prompts" aria-label="Suggested questions"></div>
+    <form id="lmAiForm" class="lm-ai-input-row"><input id="lmAiInput" maxlength="500" autocomplete="off" placeholder="Ask how to use a feature…" aria-label="Ask your LocalMart assistant" required><button type="submit" aria-label="Send message">➤</button></form>
+    <p class="lm-ai-disclaimer">Role-aware feature guide. It won’t make purchases or change account data for you.</p>
+  </section>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>
